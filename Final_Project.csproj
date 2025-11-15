@@ -1,0 +1,572 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{62AC3409-B955-4729-A8DA-973E58336DC7}</ProjectGuid>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>Final_Project</RootNamespace>
+    <AssemblyName>Final_Project</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup>
+    <StartupObject />
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="BCrypt.Net-Next, Version=4.0.3.0, Culture=neutral, PublicKeyToken=1e11be04b6288443, processorArchitecture=MSIL">
+      <HintPath>packages\BCrypt.Net-Next.4.0.3\lib\net472\BCrypt.Net-Next.dll</HintPath>
+    </Reference>
+    <Reference Include="BouncyCastle.Cryptography, Version=2.0.0.0, Culture=neutral, PublicKeyToken=072edcf4a5328938, processorArchitecture=MSIL">
+      <HintPath>packages\BouncyCastle.Cryptography.2.4.0\lib\net461\BouncyCastle.Cryptography.dll</HintPath>
+    </Reference>
+    <Reference Include="itextsharp, Version=5.5.13.4, Culture=neutral, PublicKeyToken=8354ae6d2174ddca, processorArchitecture=MSIL">
+      <HintPath>packages\iTextSharp.5.5.13.4\lib\net461\itextsharp.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.VisualBasic" />
+    <Reference Include="System" />
+    <Reference Include="System.Buffers, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>packages\System.Buffers.4.5.1\lib\net461\System.Buffers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Core" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Memory, Version=4.0.1.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>packages\System.Memory.4.5.4\lib\net461\System.Memory.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Numerics" />
+    <Reference Include="System.Numerics.Vectors, Version=4.1.4.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>packages\System.Numerics.Vectors.4.5.0\lib\net46\System.Numerics.Vectors.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.CompilerServices.Unsafe, Version=4.0.4.1, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>packages\System.Runtime.CompilerServices.Unsafe.4.5.3\lib\net461\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Controller\AdminController.cs" />
+    <Compile Include="Controller\AppointmentController.cs" />
+    <Compile Include="Controller\CustomerController.cs" />
+    <Compile Include="Controller\InventoryItemController.cs" />
+    <Compile Include="Controller\InventoryManagerController.cs" />
+    <Compile Include="Controller\MechanicController.cs" />
+    <Compile Include="Controller\ReceptionistController.cs" />
+    <Compile Include="Controller\ServiceStatusController.cs" />
+    <Compile Include="Controller\UserController.cs" />
+    <Compile Include="Controller\VehicleController.cs" />
+    <Compile Include="Model\Appointments.cs" />
+    <Compile Include="Model\Inventory_Items.cs" />
+    <Compile Include="Model\Inventory_Managers.cs" />
+    <Compile Include="Model\Mechanics.cs" />
+    <Compile Include="Model\PrintRceipt.cs" />
+    <Compile Include="Model\Receptionists.cs" />
+    <Compile Include="Model\ServiceStatus.cs" />
+    <Compile Include="Model\ServiceStatusS.cs" />
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+      <DependentUpon>Settings.settings</DependentUpon>
+    </Compile>
+    <Compile Include="View\AddAdminForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="View\AddAdminForm.Designer.cs">
+      <DependentUpon>AddAdminForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="View\AddCustomerForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="View\AddCustomerForm.Designer.cs">
+      <DependentUpon>AddCustomerForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="View\AddInventoryManagerForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="View\AddInventoryManagerForm.Designer.cs">
+      <DependentUpon>AddInventoryManagerForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="View\AddMechanicForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="View\AddMechanicForm.Designer.cs">
+      <DependentUpon>AddMechanicForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="View\AddReceptionistForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="View\AddReceptionistForm.Designer.cs">
+      <DependentUpon>AddReceptionistForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="View\AdminAddRemovePowerForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="View\AdminAddRemovePowerForm.Designer.cs">
+      <DependentUpon>AdminAddRemovePowerForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="View\AdminEditPowerForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="View\AdminEditPowerForm.Designer.cs">
+      <DependentUpon>AdminEditPowerForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="View\CancelAppointmentsForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="View\CancelAppointmentsForm.Designer.cs">
+      <DependentUpon>CancelAppointmentsForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="View\CardBankingForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="View\CardBankingForm.Designer.cs">
+      <DependentUpon>CardBankingForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="View\BookServiceForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="View\BookServiceForm.Designer.cs">
+      <DependentUpon>BookServiceForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="View\DashBoard\InventoryManagerDashBoardForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="View\DashBoard\InventoryManagerDashBoardForm.Designer.cs">
+      <DependentUpon>InventoryManagerDashBoardForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Model\Vehicles.cs" />
+    <Compile Include="View\DashBoard\AdminDashBoardForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="View\DashBoard\AdminDashBoardForm.Designer.cs">
+      <DependentUpon>AdminDashBoardForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="View\DashBoard\CustomerDashBoardForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="View\DashBoard\CustomerDashBoardForm.Designer.cs">
+      <DependentUpon>CustomerDashBoardForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Model\Customers.cs" />
+    <Compile Include="View\EditAdminForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="View\EditAdminForm.Designer.cs">
+      <DependentUpon>EditAdminForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="View\EditInventoryManagerForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="View\EditInventoryManagerForm.Designer.cs">
+      <DependentUpon>EditInventoryManagerForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="View\EditVehicleForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="View\EditVehicleForm.Designer.cs">
+      <DependentUpon>EditVehicleForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="View\JobListForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="View\JobListForm.Designer.cs">
+      <DependentUpon>JobListForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="View\EditCustomerForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="View\EditCustomerForm.Designer.cs">
+      <DependentUpon>EditCustomerForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="View\EditInventoryItemsForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="View\EditInventoryItemsForm.Designer.cs">
+      <DependentUpon>EditInventoryItemsForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="View\EditMechanicForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="View\EditMechanicForm.Designer.cs">
+      <DependentUpon>EditMechanicForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="View\ForgetPassword2Form.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="View\ForgetPassword2Form.Designer.cs">
+      <DependentUpon>ForgetPassword2Form.cs</DependentUpon>
+    </Compile>
+    <Compile Include="View\ForgetPasswordForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="View\ForgetPasswordForm.Designer.cs">
+      <DependentUpon>ForgetPasswordForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="View\AddVehicle.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="View\AddVehicle.Designer.cs">
+      <DependentUpon>AddVehicle.cs</DependentUpon>
+    </Compile>
+    <Compile Include="View\InventoryItemsViewForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="View\InventoryItemsViewForm.Designer.cs">
+      <DependentUpon>InventoryItemsViewForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="View\EditReceptionistForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="View\EditReceptionistForm.Designer.cs">
+      <DependentUpon>EditReceptionistForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="View\RemoveUserForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="View\RemoveUserForm.Designer.cs">
+      <DependentUpon>RemoveUserForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="View\RemoveVehicleForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="View\RemoveVehicleForm.Designer.cs">
+      <DependentUpon>RemoveVehicleForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="View\ServiceListForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="View\ServiceListForm.Designer.cs">
+      <DependentUpon>ServiceListForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="View\DeleteAccountForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="View\DeleteAccountForm.Designer.cs">
+      <DependentUpon>DeleteAccountForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="View\LoginForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="View\LoginForm.Designer.cs">
+      <DependentUpon>LoginForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Model\Admin.cs" />
+    <Compile Include="Model\Admins.cs" />
+    <Compile Include="Model\Appointment.cs" />
+    <Compile Include="Model\Customer.cs" />
+    <Compile Include="Model\Inventory_Item.cs" />
+    <Compile Include="Model\Inventory_Manager.cs" />
+    <Compile Include="Model\Mechanic.cs" />
+    <Compile Include="Model\Receptionist.cs" />
+    <Compile Include="Model\Users.cs" />
+    <Compile Include="Model\Vehicle.cs" />
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Model\User.cs" />
+    <Compile Include="Model\SqlDbDataAccess.cs" />
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="View\DashBoard\MechanicDashBoardForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="View\DashBoard\MechanicDashBoardForm.Designer.cs">
+      <DependentUpon>MechanicDashBoardForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="View\PaymentForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="View\PaymentForm.Designer.cs">
+      <DependentUpon>PaymentForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="View\phoneBankingForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="View\phoneBankingForm.Designer.cs">
+      <DependentUpon>phoneBankingForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="View\ReceptionistAddRemovePowerForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="View\ReceptionistAddRemovePowerForm.Designer.cs">
+      <DependentUpon>ReceptionistAddRemovePowerForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="View\DashBoard\ReceptionistDashBoardForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="View\DashBoard\ReceptionistDashBoardForm.Designer.cs">
+      <DependentUpon>ReceptionistDashBoardForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="View\ReceptionistEditForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="View\ReceptionistEditForm.Designer.cs">
+      <DependentUpon>ReceptionistEditForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="View\RemoveCustomerForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="View\RemoveCustomerForm.Designer.cs">
+      <DependentUpon>RemoveCustomerForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="View\RemoveMechanicForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="View\RemoveMechanicForm.Designer.cs">
+      <DependentUpon>RemoveMechanicForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="View\SignUpForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="View\SignUpForm.Designer.cs">
+      <DependentUpon>SignUpForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="View\SignUpDoneForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="View\SignUpDoneForm.Designer.cs">
+      <DependentUpon>SignUpDoneForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="View\UpdateAdminForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="View\UpdateAdminForm.Designer.cs">
+      <DependentUpon>UpdateAdminForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="View\UpdateCustomerForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="View\UpdateCustomerForm.Designer.cs">
+      <DependentUpon>UpdateCustomerForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="View\UpdateInventoryManagerFrom.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="View\UpdateInventoryManagerFrom.Designer.cs">
+      <DependentUpon>UpdateInventoryManagerFrom.cs</DependentUpon>
+    </Compile>
+    <Compile Include="View\UpdateMechanicForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="View\UpdateMechanicForm.Designer.cs">
+      <DependentUpon>UpdateMechanicForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="View\UpdateReceptionistForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="View\UpdateReceptionistForm.Designer.cs">
+      <DependentUpon>UpdateReceptionistForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="View\WelcomeForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="View\WelcomeForm.Designer.cs">
+      <DependentUpon>WelcomeForm.cs</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+    <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <None Include="Resources\back.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="View\AddAdminForm.resx">
+      <DependentUpon>AddAdminForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="View\AddCustomerForm.resx">
+      <DependentUpon>AddCustomerForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="View\AddInventoryManagerForm.resx">
+      <DependentUpon>AddInventoryManagerForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="View\AddMechanicForm.resx">
+      <DependentUpon>AddMechanicForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="View\AddReceptionistForm.resx">
+      <DependentUpon>AddReceptionistForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="View\AddVehicle.resx">
+      <DependentUpon>AddVehicle.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="View\AdminAddRemovePowerForm.resx">
+      <DependentUpon>AdminAddRemovePowerForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="View\CardBankingForm.resx">
+      <DependentUpon>CardBankingForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="View\DashBoard\AdminDashBoardForm.resx">
+      <DependentUpon>AdminDashBoardForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="View\AdminEditPowerForm.resx">
+      <DependentUpon>AdminEditPowerForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="View\CancelAppointmentsForm.resx">
+      <DependentUpon>CancelAppointmentsForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="View\BookServiceForm.resx">
+      <DependentUpon>BookServiceForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="View\DashBoard\CustomerDashBoardForm.resx">
+      <DependentUpon>CustomerDashBoardForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="View\DeleteAccountForm.resx">
+      <DependentUpon>DeleteAccountForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="View\DashBoard\InventoryManagerDashBoardForm.resx">
+      <DependentUpon>InventoryManagerDashBoardForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="View\EditAdminForm.resx">
+      <DependentUpon>EditAdminForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="View\EditCustomerForm.resx">
+      <DependentUpon>EditCustomerForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="View\EditInventoryItemsForm.resx">
+      <DependentUpon>EditInventoryItemsForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="View\EditInventoryManagerForm.resx">
+      <DependentUpon>EditInventoryManagerForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="View\EditMechanicForm.resx">
+      <DependentUpon>EditMechanicForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="View\EditReceptionistForm.resx">
+      <DependentUpon>EditReceptionistForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="View\EditVehicleForm.resx">
+      <DependentUpon>EditVehicleForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="View\ForgetPassword2Form.resx">
+      <DependentUpon>ForgetPassword2Form.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="View\ForgetPasswordForm.resx">
+      <DependentUpon>ForgetPasswordForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="View\InventoryItemsViewForm.resx">
+      <DependentUpon>InventoryItemsViewForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="View\JobListForm.resx">
+      <DependentUpon>JobListForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="View\LoginForm.resx">
+      <DependentUpon>LoginForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="View\DashBoard\MechanicDashBoardForm.resx">
+      <DependentUpon>MechanicDashBoardForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="View\PaymentForm.resx">
+      <DependentUpon>PaymentForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="View\phoneBankingForm.resx">
+      <DependentUpon>phoneBankingForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="View\ReceptionistAddRemovePowerForm.resx">
+      <DependentUpon>ReceptionistAddRemovePowerForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="View\DashBoard\ReceptionistDashBoardForm.resx">
+      <DependentUpon>ReceptionistDashBoardForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="View\ReceptionistEditForm.resx">
+      <DependentUpon>ReceptionistEditForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="View\RemoveCustomerForm.resx">
+      <DependentUpon>RemoveCustomerForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="View\RemoveMechanicForm.resx">
+      <DependentUpon>RemoveMechanicForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="View\RemoveUserForm.resx">
+      <DependentUpon>RemoveUserForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="View\RemoveVehicleForm.resx">
+      <DependentUpon>RemoveVehicleForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="View\ServiceListForm.resx">
+      <DependentUpon>ServiceListForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="View\SignUpForm.resx">
+      <DependentUpon>SignUpForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="View\SignUpDoneForm.resx">
+      <DependentUpon>SignUpDoneForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="View\UpdateAdminForm.resx">
+      <DependentUpon>UpdateAdminForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="View\UpdateCustomerForm.resx">
+      <DependentUpon>UpdateCustomerForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="View\UpdateInventoryManagerFrom.resx">
+      <DependentUpon>UpdateInventoryManagerFrom.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="View\UpdateMechanicForm.resx">
+      <DependentUpon>UpdateMechanicForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="View\UpdateReceptionistForm.resx">
+      <DependentUpon>UpdateReceptionistForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="View\WelcomeForm.resx">
+      <DependentUpon>WelcomeForm.cs</DependentUpon>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\download.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\bkash_payment_logo.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Mastercard-4.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\new-logo.14fe8a5.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\NewBkash.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\NewNagad.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\NewVisa.png" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
